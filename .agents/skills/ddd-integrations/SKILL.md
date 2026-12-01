@@ -9,14 +9,31 @@ description: Find and trace actual outbound, inbound and infrastructure integrat
 
 0. Follow the Read Me sequence: Apps baseline first, then Screens/Endpoints/Data Stores/Integrations per app (Document Center Web is the named pilot); agree Scenarios before business rules and add Questions continuously. Green means RFP supplied and yellow Erie fills/confirms; neither color proves a code integration.
 1. Inspect workbook Read Me, Integrations, and Lists. Capture exact column order, instructions, all prefilled RFP rows/INT IDs, trace status, categories, controlled vocabularies and formatting.
-2. Search application code/configuration for outbound HTTP/SOAP clients, service references, SMTP/email, identity providers, file transfer/storage SDKs, brokers/queues, caches, and inbound APIs. Trace actual client call sites, methods/operations, configuration keys, payload contracts, direction, protocol and failure behavior.
-3. Keep RFP/template integration listings distinct from implementation evidence. An RFP row is not proof the integration exists in code. Do not infer external system, owner, volume/frequency, delivery guarantee, auth, topic/queue, sync/async, or failure behavior without evidence.
-4. Cite implementation with repository-relative path, class/method and config key; never include secret values. Use the sheet's dropdown vocabulary when evidence supports a choice; otherwise use Unknown/Not started/Not found in code only where appropriate and permitted, or raise a question.
+2. Search first-party source and active configuration for each integration type in the checklist below. Trace each candidate to a use site and record its class, method, configuration key, direction, protocol, payload, and failure behavior when the code proves them. Use project/package references and comments only as leads; they do not prove a working integration.
+3. Check both application callers and exposed routes. Trace AngularJS/TypeScript/JavaScript HTTP calls to their destination. Record inbound API exposure without naming an external consumer unless a caller or deployment record identifies it.
+4. Trace every configured connection string to its context or client. Record each active database connection as an infrastructure integration and link it to its Data Stores ID. Do not list unused connection strings or fallback values as active integrations. Keep local file storage in Data Stores; list it here only when code transfers files to or from another system.
+5. Keep RFP/template rows separate from implementation evidence. Never infer the external system, owner, volume/frequency, guarantee, authentication, queue/topic, sync/async behavior, or failure handling without evidence. Mark each candidate as active in code, configured but deployment unconfirmed, stubbed, commented out, or not found, as applicable.
+6. Cite each code finding with repository-relative paths and classes/methods. Include the configuration key when there is one. Never copy secret values into the workbook. Use the sheet's controlled values when supported; otherwise use Unknown or add a precise Questions item.
+
+## Completeness sweep
+
+Search the application code, configuration, and project files. Exclude vendor libraries, minified files, maps, generated output, and binaries from keyword results; inspect first-party browser code separately. Search for these groups, then follow every match to a real call site:
+
+- HTTP clients and service references: `HttpClient`, `WebClient`, `HttpWebRequest`, REST/SOAP/gRPC clients, generated service references, and browser `$http`, `$resource`, `fetch`, `XMLHttpRequest`, or AJAX calls.
+- Email and messaging: `SmtpClient`, `MailMessage`, email SDKs, SMS/telephony clients, brokers, queues, event buses, and publish/subscribe code.
+- Authentication and identity: active OAuth, OIDC, SAML, federation, external login providers, and identity SDKs. Separate active registration from commented examples and local cookie authentication.
+- Data and storage: all connection strings and their context/client use, cloud storage or file-transfer SDKs, caches, and local filesystem paths. Cross-check active databases against Data Stores IDs.
+- Operations and telemetry: Application Insights or other telemetry/logging exporters and monitoring SDKs. A package reference alone is not enough; verify configuration and registration.
+- Other external boundaries found in code or configuration, such as payment, address, document, or map services.
+
+Before writing, reconcile search results against the Integrations sheet and Questions sheet. Preserve all seeded RFP IDs and rows. Give each distinct active connection/provider one stable INT ID; combine multiple client classes only when they call the same evidenced external system. Do not turn a stub, commented provider, unused setting, local library, or internal file path into a live external integration. Record material gaps as Questions rather than guessing.
 
 ## Validation and safeguards
 
 - Preserve workbook structure, all seeded RFP entries and IDs, values, formats and validations. Keep source attribution (RFP/code/SME) accurate and separate.
 - Distinguish inbound API exposure from a proven external consumer. Do not claim contract/schema, guarantee, or operating behavior absent code evidence.
+- Cross-check database integrations against the Data Stores sheet and use the matching DS ID in Notes; do not treat a connection string as proof of the production database host.
+- Report the outcomes of the full search, including important candidates ruled out because they are stubs, comments, unused configuration, or local-only code.
 - Do not edit app source or workbook during analysis. If explicitly requested, update a copy preserving all prefilled information.
 
 ## Expected response
