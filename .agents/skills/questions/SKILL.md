@@ -1,5 +1,5 @@
 ---
-name: ddd-questions
+name: questions
 description: Convert unresolved code and template data gaps into precise, nonduplicative Questions tab entries for DDD discovery.
 ---
 
@@ -18,6 +18,15 @@ description: Convert unresolved code and template data gaps into precise, nondup
 - Do not invent answers, owners, due dates, response dates, or status. Use the sheet's allowed status vocabulary only when evidenced; leave unknown fields blank.
 - Distinguish a code gap from an affirmative finding of absence. Preserve seeded RFP data gaps and do not duplicate them.
 - Do not modify workbook or application source during analysis. An explicit write request applies to a copy and must preserve existing data/formatting.
+
+## Extra completeness checks
+
+- After each sheet review, scan for material Unknown/blank fields, unconfirmed App/Repo mappings, missing IDs, one-way or incorrect cross-sheet links, and untraced template entries.
+- Add questions for gaps that block a decision or make a sheet incomplete. Do not ask SMEs to confirm facts already established by code. A valid ID does not prove that its relationship is correct.
+- Check for duplicates. State the exact gap, why the workbook/code cannot answer it, who should answer only when known, and what work the answer blocks when supported.
+- Check unique Q IDs, status choices, and blank Owner/Due/Answer/Answered-on fields against the template. Do not put `Unknown` where the template expects a blank.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 

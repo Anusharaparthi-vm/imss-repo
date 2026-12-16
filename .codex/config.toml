@@ -1,0 +1,7 @@
+[agents]
+# Keep spawned-agent usage low for this project.
+max_concurrent_threads_per_session = 1
+
+[agents.reverse_engineering_coordinator]
+description = "Coordinates one-sheet-at-a-time IMS DDD workbook analysis using the existing area-specific skills."
+config_file = "agents/reverse_engineering_coordinator.toml"

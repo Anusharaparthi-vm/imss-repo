@@ -1,5 +1,5 @@
 ---
-name: ddd-business-rules
+name: business-rules
 description: Extract executable validation, decisions, calculations and status logic for the IMS DDD Business Rules & Logic tab.
 ---
 
@@ -25,6 +25,15 @@ description: Extract executable validation, decisions, calculations and status l
 - Do not convert every conditional branch into a standalone rule. Group related checks when they express one behavior, but retain materially different decisions, outcomes, and lifecycle transitions.
 - Distinguish executable behavior from interpretation, regulatory rationale, and SME validation.
 - Do not edit application source code. If the user asks to fill the workbook, update the requested workbook while retaining its structure and content; verify the saved workbook opens and that IDs, rows, formatting, dropdowns, and existing notes remain intact.
+
+## Extra completeness checks
+
+- Map every actual header before writing. Put repository paths and methods in location/source fields, object names in artifact fields, and status or interpretation only in Notes.
+- Check each existing rule against the method body and its callers. Do not accept a rule because its name sounds right or because a similar rule already exists.
+- Review Regulatory? and Criticality row by row. Use only supported controlled values. When evidence is missing, follow the sheet's blank/Unknown rule and add a specific Questions row. Do not leave required owner decisions untracked.
+- Reconcile the candidate-rule list to every reviewed feature and code area. Check that each rule has direct evidence, each material candidate has a row or a reasoned exclusion, IDs are unique, and every Unknown or blank is allowed and has the needed question.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 

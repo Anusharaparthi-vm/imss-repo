@@ -1,5 +1,5 @@
 ---
-name: ddd-integrations
+name: integrations
 description: Find and trace actual outbound, inbound and infrastructure integrations in IMS for the DDD Integrations tab.
 ---
 
@@ -35,6 +35,17 @@ Before writing, reconcile search results against the Integrations sheet and Ques
 - Cross-check database integrations against the Data Stores sheet and use the matching DS ID in Notes; do not treat a connection string as proof of the production database host.
 - Report the outcomes of the full search, including important candidates ruled out because they are stubs, comments, unused configuration, or local-only code.
 - Do not edit app source or workbook during analysis. If explicitly requested, update a copy preserving all prefilled information.
+
+## Extra completeness checks
+
+- Map every actual header before writing. Trace status must contain a valid trace state; Source must contain the real RFP, code, or SME source; Notes must contain explanation. Never put `Chain complete` in Source or a file path in Trace status.
+- Give one stable INT ID to each distinct provider/connection used by a confirmed app. Do not make duplicate rows for the same provider just because several modules call it. Keep distinct operations and app links clear where the workbook allows them.
+- Keep RFP rows separate from code findings. Do not call an RFP item implemented because its row exists. Mark stubs, commented examples, unused settings, and deployment-unconfirmed services accurately.
+- Check auth, failure behavior, protocol, direction, payload, sync/async, and delivery claims against code/configuration. Do not infer a guarantee or live deployment from a package or setting alone.
+- Never print, copy, or save secret values. If source contains a hard-coded credential, say only that a credential is present, do not repeat it, and flag the source path for secure handling.
+- Check unique INT IDs and every Endpoint, Repo, and Data Store reference. Verify each cell against its header and report incorrect or incomplete links.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 

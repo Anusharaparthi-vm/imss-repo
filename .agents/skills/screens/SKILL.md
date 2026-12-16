@@ -1,5 +1,5 @@
 ---
-name: ddd-screens
+name: screens
 description: Inventory IMS Razor and AngularJS screens for the DDD Screens tab, tracing routes and endpoint callers.
 ---
 
@@ -23,6 +23,15 @@ description: Inventory IMS Razor and AngularJS screens for the DDD Screens tab, 
 - Before finishing, validate both directions: every SCR token in Scenarios F exists in Screens A, and every SCN token in Screens K exists in Scenarios A. Check duplicate IDs, stale references, unassigned links and mismatches. Resolve code-supported links; report unknown or SME-dependent relationships without guessing. Do not claim the sheets match while invalid references remain.
 - When an edit assigns or changes an ID, update both sides of the crosswalk in the same workbook edit.
 - Do not edit application source code. During analysis-only requests, do not change the workbook. On an explicit write request, update the exact workbook the user specified, preserving structure and existing values; do not silently substitute another workbook.
+
+## Extra completeness checks
+
+- Map every actual header before writing. Keep view paths in View file path, route patterns in Route or URL, endpoint IDs in Endpoints called, and scenario IDs in Scenario. Do not put status labels or generic Unknowns in evidence fields.
+- Inventory account/security and other less-used details, create, edit, delete, export, and PDF views. A populated Screens tab does not prove coverage is complete.
+- Distinguish the MVC route that opens a screen from API calls made by that screen. Map each endpoint only when a caller or action proves the link.
+- Validate Scenario links in both directions and Screen/Endpoint links in both directions. Check that IDs exist and each relationship is supported by code. List mismatches and leave the crosswalk open until they are resolved.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 

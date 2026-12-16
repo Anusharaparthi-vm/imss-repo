@@ -1,5 +1,5 @@
 ---
-name: ddd-reports
+name: reports
 description: Trace IMS report, statement, dashboard, export and PDF implementations for the DDD Reports & Reconciliations tab.
 ---
 
@@ -18,6 +18,15 @@ description: Trace IMS report, statement, dashboard, export and PDF implementati
 - Preserve workbook structure, existing report IDs/rows, formats and dropdowns. Do not treat a PDF view or generic controller scaffold as evidence of a business report without tracing it.
 - Distinguish report generation from delivery, and report from reconciliation.
 - Do not edit source/workbook during analysis. If explicitly requested to write, update a copy and preserve all content/formatting.
+
+## Extra completeness checks
+
+- Map every actual header before writing. Do not infer audience, schedule, owner, control purpose, balancing, tolerance, exception handling, or criticality from a report name.
+- Trace each report from its action/query to its data sources and actual output. Separate an on-screen report, file export, PDF, and reconciliation when their behavior differs.
+- Call an item a reconciliation only when code performs an explicit comparison or balance check. State what was searched when none was found; do not turn a report into a reconciliation based on its label.
+- Check unique RPT IDs and every App, Repo, and Data Store reference. Add a specific Question for each material missing owner decision; do not silently fill it from an assumption.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 

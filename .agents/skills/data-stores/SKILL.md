@@ -1,5 +1,5 @@
 ---
-name: ddd-data-stores
+name: data-stores
 description: Trace EF contexts, entities, repositories, migrations and other persistence references for the DDD Data Stores tab.
 ---
 
@@ -18,6 +18,16 @@ description: Trace EF contexts, entities, repositories, migrations and other per
 - Preserve workbook structure, columns, prefilled DS IDs/rows, formats and dropdowns. Use controlled Type values when supported; do not infer SQL Server, Redis, S3, or another technology without evidence.
 - Distinguish read vs write from actual call paths; entity existence alone does not establish which app reads/writes it.
 - Do not edit workbook or application source during analysis. If explicitly requested, update a copy and retain existing structure/content.
+
+## Extra completeness checks
+
+- Map every actual header before writing. Do not put a status, generic Unknown, or integration ID in a field that asks for a file path, owner, reader, writer, type, or data class.
+- Trace every configured connection string to its context/client and call paths. Separate active settings from unused or fallback settings. Do not call a fallback active when the configured connection is used.
+- Check App and Repo names against confirmed mappings. Do not list code modules as separate apps unless that is confirmed.
+- Review Owner, Written by, Read by, Shared with other apps, and Data class separately. Search for evidence for each and add Questions for material unknowns.
+- Check unique DS IDs and every Repo, Endpoint, Report, and Integration reference to a store. Verify the meaning of each relationship, not only that the ID exists.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 

@@ -1,5 +1,5 @@
 ---
-name: ddd-repos
+name: repos
 description: Inventory repositories and project/build metadata for the IMS DDD workbook Repos tab with code evidence.
 ---
 
@@ -21,6 +21,16 @@ description: Inventory repositories and project/build metadata for the IMS DDD w
 - On an explicit write request, update the exact workbook specified by the user; do not silently create a copy. Do not edit application source code. If user-directed removal would discard row content, summarize which unsupported entries will be removed in the workbook Notes or final response.
 - Separate workbook prefill from repository-confirmed facts. Do not expose credentials or secrets.
 - Do not edit workbook during analysis-only requests. Preserve all existing workbook content unless the user explicitly asks to remove unrelated prefilled rows.
+
+## Extra completeness checks
+
+- Map every actual header before writing. Do not put a status or source note in the Repo URL, branch, commit, pipeline, or owner field.
+- Verify the remote URL against repository metadata without showing any credentials embedded in it. Record the checked-out branch separately from the remote default branch; do not assume they match.
+- Confirm each project path and build/CI claim from files in the checkout. A `.github` folder alone does not prove a CI pipeline; inspect for actual workflow definitions.
+- List only confirmed apps in App(s) using it. Treat feature folders/controllers as modules unless a source confirms separate applications. If mapping is unresolved, describe the repo locally and add a question.
+- Check unique REPO IDs and App/Repo references in both directions across Apps, Screens, Endpoints, Data Stores, Reports, and Integrations. Report missing or unsupported links.
+- After writing, reopen the saved workbook in a read-only pass. Check row counts, IDs, headers, field placement, formulas, formatting, dropdowns, prefilled values, and all relevant cross-sheet links. Report any issue and do not claim the sheet is complete while a known issue remains.
+- Do not promise perfect results. State which sources or fields remain unverified or depend on SME confirmation.
 
 ## Expected response
 
